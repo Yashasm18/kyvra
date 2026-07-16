@@ -131,15 +131,3 @@ itself an engineering signal.
 
 ---
 
-## 6. The 30-second pitch
-
-> "I built a Redis-compatible key-value store from scratch in pure Java — NIO event loops,
-> lock-striped concurrency, O(1) LRU eviction, and crash-safe append-only persistence —
-> with zero dependencies, including a hand-written test framework. redis-cli connects to it
-> directly. The repo includes an architecture doc explaining every trade-off I took and the
-> alternatives I rejected."
-
-**Skills it evidences, mapped to what companies screen for:** DSA in production form (LRU,
-hashing, linked lists) · concurrency (locks, atomics, thread confinement, `LongAdder`) ·
-networking (TCP, non-blocking I/O, back-pressure) · systems thinking (durability-vs-latency
-trade-offs, fsync batching) · design patterns used with reasons, not buzzwords.
