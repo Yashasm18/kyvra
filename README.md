@@ -1,5 +1,7 @@
 # Kyvra
+
 ![CI](https://github.com/Yashasm18/kyvra/actions/workflows/ci.yml/badge.svg)
+
 ![Kyvra demo](docs/demo.gif)
 
 **An in-memory key-value store that speaks the Redis protocol — written from scratch in pure Java, with zero dependencies.**
@@ -54,11 +56,11 @@ Requires JDK 17+ (developed on 21). No build tool, no dependencies:
 ./run-bench.sh      # load generator: throughput + p50/p95/p99 latency
 ```
 
-Sample benchmark (8 clients × 5,000 synchronous SET+GET pairs, 64-byte values, 2-core container):
+Sample benchmark, 8 clients × 10,000 synchronous SET+GET pairs, 64-byte values, on an Apple M1 (MacBook Air):
 
 ```
-completed 80,000 ops in 3.08s -> 25,977 ops/sec (errors: 0)
-latency per SET+GET pair: p50=0.23ms p95=2.15ms p99=5.29ms
+completed 160,000 ops in 1.32s -> 121,625 ops/sec (errors: 0)
+latency per SET+GET pair: p50=0.11ms p95=0.21ms p99=0.33ms max=14.76ms
 ```
 
 ## Crash safety demo
@@ -72,7 +74,7 @@ kill <pid>                           # ...kill it
 
 ## Architecture
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full design: threading model, shard layout, protocol state machine, AOF format, and the trade-offs taken (and rejected) at each layer.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full design: threading model, shard layout, protocol state machine, AOF format, and the trade-offs taken (and rejected) at each layer. For the full build story, roadmap, and design rationale, see [KYVRA.md](KYVRA.md).
 
 ```
 client ──TCP──▶ acceptor ──▶ event loop (selector, 1 of N)
