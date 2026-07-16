@@ -1,4 +1,5 @@
 # Kyvra
+![CI](https://github.com/Yashasm18/kyvra/actions/workflows/ci.yml/badge.svg)
 
 **An in-memory key-value store that speaks the Redis protocol — written from scratch in pure Java, with zero dependencies.**
 
