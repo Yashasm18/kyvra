@@ -1,0 +1,7 @@
+out/
+data/
+*.aof
+*.class
+.DS_Store
+.idea/
+*.iml
